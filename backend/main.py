@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from appliances import router as appliance_router
+from backend.appliances import router as appliance_router
 
 import joblib
+from huggingface_hub import hf_hub_download
 import pandas as pd
 from pathlib import Path
 
@@ -12,12 +13,9 @@ from pathlib import Path
 # LOAD ML MODEL
 # =========================================================
 
-BASE_DIR = Path(__file__).resolve().parent
-
-MODEL_PATH = (
-    BASE_DIR.parent
-    / "models"
-    / "electricity_consumption_model.pkl"
+MODEL_PATH = hf_hub_download(
+    repo_id="SaheraShaik/Smart_Electricity_Consumption_Model",
+    filename="electricity_consumption_model.pkl"
 )
 
 model = joblib.load(MODEL_PATH)
